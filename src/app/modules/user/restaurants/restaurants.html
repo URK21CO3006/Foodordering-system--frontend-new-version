@@ -1,0 +1,53 @@
+<!-- Hero Image Section -->
+<div class="restaurant-hero"></div>
+
+<!-- Search Bar (Below the image, centered) -->
+<div class="restaurant-search-wrapper">
+  <input
+    type="text"
+    placeholder="Search Restaurants..."
+    [(ngModel)]="searchText"
+    (input)="filterRestaurants()"
+    class="search-input"
+  />
+</div>
+
+<!-- Restaurant Grid Section -->
+<div class="restaurant-container">
+  <div class="restaurant-grid">
+    <div class="restaurant-card" *ngFor="let restaurant of filteredRestaurants">
+      <div class="info">
+        <h2>{{ restaurant.Name }}</h2>
+        <p>{{ restaurant.CuisineType }}</p>
+        <p class="rating">⭐ {{ restaurant.Rating }}</p>
+        <p>{{ restaurant.Address }}</p>
+
+        <a [routerLink]="['/user/menu', restaurant.RestaurantId]" class="view-menu-link">
+          View Menu
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+ <!-- Pagination -->
+<div class="pagination">
+  <button
+    (click)="goToPage(currentPage - 1)"
+    [disabled]="currentPage === 1">
+    Prev
+  </button>
+
+  <button
+    *ngFor="let page of getPageNumbers()"
+    [class.active]="page === currentPage"
+    (click)="goToPage(page)">
+    {{ page }}
+  </button>
+
+  <button
+    (click)="goToPage(currentPage + 1)"
+    [disabled]="currentPage === totalPages">
+    Next
+  </button>
+</div>

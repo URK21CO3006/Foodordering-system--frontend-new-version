@@ -1,0 +1,44 @@
+
+    .about-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fffdf9;
+    }
+
+    .about-content {
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .about-content h1 {
+      font-size: 2.8rem;
+      color: #e63946;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-content p {
+      font-size: 16px;
+      color: #444;
+      margin: 1rem 0;
+      line-height: 1.7;
+    }
+
+    .mission {
+      font-weight: 600;
+      font-size: 17px;
+      color: #d62839;
+    }
+
+    @media (min-width: 768px) {
+      .about-content h1 {
+        font-size: 3rem;
+      }
+
+      .about-content p {
+        font-size: 17px;
+      }
+    }
+

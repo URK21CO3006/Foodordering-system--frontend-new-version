@@ -1,0 +1,69 @@
+.order-box {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff9f9;
+  border: 1px solid #f8d7da;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.08);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  max-width: 500px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.order-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(230, 57, 70, 0.15);
+}
+
+.order-box h3 {
+  font-size: 18px;
+  margin: 0;
+  color: #e63946;
+}
+
+.order-box p {
+  font-size: 14px;
+  color: #555;
+  margin: 4px 0;
+  line-height: 1.4;
+}
+
+.order-box .price {
+  font-size: 16px;
+  font-weight: 600;
+  color: #c92d3b;
+  margin-top: 0.4rem;
+}
+
+.order-box .status {
+  background-color: #ffe8eb;
+  color: #e63946;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Sleek button */
+button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(to right, #e63946, #d62839);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(230, 57, 70, 0.3);
+}
+
+button:hover {
+  background: linear-gradient(to right, #c51f2f, #a5192a);
+  transform: scale(1.03);
+}

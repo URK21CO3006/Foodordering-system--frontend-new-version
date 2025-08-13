@@ -1,0 +1,36 @@
+<h2>Order Tracking - Order #{{ orderId }}</h2>
+
+<div class="status-tracker">
+  <div class="step" [class.active]="orderStatusNumber >= 0">
+    <span class="tick" *ngIf="orderStatusNumber > 0">✔</span>
+    🧾 Order Placed
+  </div>
+  <div class="checkpoint-line"></div>
+  <div class="step" [class.active]="orderStatusNumber >= 1">
+    <span class="tick" *ngIf="orderStatusNumber > 1">✔</span>
+    👨‍🍳 Preparing in Kitchen
+  </div>
+  <div class="checkpoint-line"></div>
+  <div class="step" [class.active]="orderStatusNumber >= 2">
+    <span class="tick" *ngIf="orderStatusNumber > 2">✔</span>
+    🛵 Out for Delivery
+  </div>
+  <div class="checkpoint-line"></div>
+  <div class="step" [class.active]="orderStatusNumber >= 3">
+    <span class="tick" *ngIf="orderStatusNumber > 3">✔</span>
+    ✅ Delivered
+  </div>
+</div>
+
+<p class="status-label"><strong>Status:</strong> {{ orderStatusText }}</p>
+
+<div id="map"></div>
+
+<!-- Big floating animated icon on bottom-left -->
+<div class="status-float-wrapper" *ngIf="showToast">
+ 
+
+  <div class="status-toast-text">
+    {{ toastMessage || 'Status update' }}
+  </div>
+</div>

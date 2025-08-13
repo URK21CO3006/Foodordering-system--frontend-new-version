@@ -1,0 +1,140 @@
+.payment-container {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 24px 32px;
+  background-color: #fff5f5;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(255, 0, 0, 0.12);
+  color: #333;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.payment-container h1 {
+  text-align: center;
+  color: #c70000;
+  margin-bottom: 32px;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.section h2 {
+  color: #c70000;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ffcccc;
+  padding-bottom: 6px;
+}
+
+label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 540;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="month"],
+input[type="radio"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.8px solid #ffc0c0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+  background-color: #fff;
+  margin-top: 6px;
+}
+
+input:focus {
+  border-color: #d10000;
+  outline: none;
+}
+
+input[type="radio"] {
+  width: auto;
+  margin-right: 8px;
+}
+
+.btn-submit {
+  width: 100%;
+  background-color: #d10000;
+  color: white;
+  font-weight: 540;
+  padding: 14px 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+  background-color: #b80000;
+}
+select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.8px solid #ffc0c0;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #fff;
+  color: #333;
+  appearance: none; /* removes default OS styles */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23c70000' d='M2 0L0 2h4L2 0zM2 5L0 3h4l-2 2z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+  margin-top: 6px;
+  transition: border-color 0.3s ease;
+}
+
+select:focus {
+  border-color: #d10000;
+  outline: none;
+}
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  padding: 24px 32px;
+  border-radius: 12px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+.modal h2 {
+  margin-top: 0;
+  color: #c70000;
+}
+
+.modal button {
+  margin-top: 20px;
+  background-color: #d10000;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 540;
+  cursor: pointer;
+}
+
+.modal button:hover {
+  background-color: #b80000;
+}

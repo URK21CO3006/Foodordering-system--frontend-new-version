@@ -1,0 +1,79 @@
+<div class="payment-container">
+  <h1>Payment</h1>
+
+  <form (ngSubmit)="makePayment()">
+    <!-- Shipping Info -->
+    <section class="section">
+      <h2>Shipping Address</h2>
+
+      <label>Full Name <input type="text" [(ngModel)]="name" name="name" required /></label>
+      <label>Email <input type="email" [(ngModel)]="email" name="email" required /></label>
+      <label>Phone Number <input type="tel" [(ngModel)]="phone" name="phone" required /></label>
+      <label>Address <input type="text" [(ngModel)]="address" name="address" required /></label>
+      <label>City <input type="text" [(ngModel)]="city" name="city" required /></label>
+      <label>ZIP / Postal Code <input type="text" [(ngModel)]="zip" name="zip" required /></label>
+    </section>
+
+    <!-- Payment Options -->
+    <section class="section">
+      <h2>Payment Method</h2>
+
+      <label><input type="radio" [(ngModel)]="paymentMethod" name="paymentMethod" value="card" /> Credit/Debit Card</label>
+      <label><input type="radio" [(ngModel)]="paymentMethod" name="paymentMethod" value="upi" /> UPI</label>
+      <label><input type="radio" [(ngModel)]="paymentMethod" name="paymentMethod" value="netbanking" /> NetBanking</label>
+      <label><input type="radio" [(ngModel)]="paymentMethod" name="paymentMethod" value="wallet" /> Wallet (PhonePe, AmazonPay etc)</label>
+      <label><input type="radio" [(ngModel)]="paymentMethod" name="paymentMethod" value="cod" /> Cash on Delivery</label>
+    </section>
+
+    <!-- Card Details -->
+    <section class="section" *ngIf="paymentMethod === 'card'">
+      <h2>Card Details</h2>
+
+      <label>Card Number <input type="text" maxlength="16" [(ngModel)]="cardNumber" name="cardNumber" required /></label>
+      <label>Expiry Date <input type="month" [(ngModel)]="expiry" name="expiry" required /></label>
+      <label>CVV <input type="password" maxlength="4" [(ngModel)]="cvv" name="cvv" required /></label>
+    </section>
+
+    <!-- UPI -->
+    <section class="section" *ngIf="paymentMethod === 'upi'">
+      <h2>UPI</h2>
+      <label>UPI ID <input type="text" [(ngModel)]="upiId" name="upiId" required /></label>
+    </section>
+
+    <!-- NetBanking -->
+    <section class="section" *ngIf="paymentMethod === 'netbanking'">
+      <h2>Select Bank</h2>
+      <label>
+        Bank
+        <select [(ngModel)]="netBankingBank" name="netBankingBank" required>
+          <option value="" disabled selected>Select your bank</option>
+          <option value="SBI">State Bank of India (SBI)</option>
+          <option value="HDFC">HDFC Bank</option>
+          <option value="ICICI">ICICI Bank</option>
+          <option value="Axis">Axis Bank</option>
+          <option value="Kotak">Kotak Mahindra Bank</option>
+          <option value="PNB">Punjab National Bank</option>
+          <option value="BOB">Bank of Baroda</option>
+          <option value="IDFC">IDFC First Bank</option>
+        </select>
+      </label>
+    </section>
+
+    <!-- Wallet -->
+    <section class="section" *ngIf="paymentMethod === 'wallet'">
+      <h2>Choose Wallet</h2>
+      <label>
+        Wallet Type
+        <select [(ngModel)]="walletType" name="walletType" required>
+          <option value="" disabled selected>Select a wallet</option>
+          <option value="PhonePe">PhonePe</option>
+          <option value="AmazonPay">AmazonPay</option>
+          <option value="Paytm">Paytm</option>
+          <option value="GooglePay">Google Pay</option>
+        </select>
+      </label>
+    </section>
+
+    <button type="submit" class="btn-submit">Make Payment</button>
+  </form>
+</div>

@@ -1,0 +1,26 @@
+<div class="container">
+
+
+  <div class="left-panel">
+    <img src="assets/icons/welcome-removebg-preview.png" class="side-image" alt="Relish Image" />
+  </div>
+
+
+  <div class="right-panel">
+    <div class="form-box">
+      <div class="welcome-text">
+        <h1>New to Relish? </h1>
+        <p>Simply irresistible. Simply Relish</p>
+      </div>
+      <h2>Register</h2>
+      <input type="text" placeholder="Full Name" [(ngModel)]="name" />
+      <input type="email" placeholder="Email" [(ngModel)]="email" />
+      <input type="password" placeholder="Password" [(ngModel)]="password" />
+      <button (click)="onRegister()">Register</button>
+      <div class="switch-link">
+        Already have an account? <a routerLink="/login">Login</a>
+      </div>
+    </div>
+  </div>
+
+</div>

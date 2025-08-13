@@ -1,0 +1,61 @@
+<div class="menu-container">
+  <h1>{{ restaurantName }} Menu</h1>
+
+  <!-- Filter Bar -->
+  <div class="top-bar">
+    <div class="filter-box">
+      <label for="categoryDropdown" class="filter-label">Filter by Category</label>
+      <select
+        id="categoryDropdown"
+        [(ngModel)]="selectedCategoryId"
+        (change)="filterByCategory(selectedCategoryId)"
+        class="category-dropdown"
+      >
+        <option [ngValue]="null" disabled>-- Select Category --</option>
+        <option [ngValue]="null">All</option>
+        <option *ngFor="let category of categories" [ngValue]="category.CategoryId">
+          {{ category.Name }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Menu Layout -->
+  <div class="menu-layout">
+    <!-- All Items Grouped by Category -->
+    <ng-container *ngIf="!selectedCategoryId">
+      <div *ngFor="let category of categories">
+        <h2 class="category-heading">{{ category.Name }}</h2>
+        <div class="menu-grid">
+          <ng-container *ngFor="let item of menuItems">
+            <div
+              class="card"
+              *ngIf="item.CategoryId === category.CategoryId"
+            >
+
+              <div class="card-bottom">
+                <h3 class="item-name">{{ item.Name }}</h3>
+                <p class="price">₹ {{ item.Price }}</p>
+                <button (click)="addToCart(item)">Add to Cart</button>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Filtered View by Selected Category -->
+    <ng-container *ngIf="selectedCategoryId">
+      <div class="menu-grid">
+        <div class="card" *ngFor="let item of filteredMenuItems">
+          
+          <div class="card-bottom">
+            <h3 class="item-name">{{ item.Name }}</h3>
+            <p class="price">₹ {{ item.Price }}</p>
+            <button (click)="addToCart(item)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

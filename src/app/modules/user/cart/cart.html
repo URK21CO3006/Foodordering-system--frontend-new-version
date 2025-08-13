@@ -1,0 +1,58 @@
+<div class="cart-container">
+  <h1>Your Cart</h1>
+
+  <!-- Empty cart message -->
+  <div *ngIf="cartItems.length === 0">
+    Your cart is empty.
+  </div>
+
+  <!-- Cart items -->
+  <div *ngIf="cartItems.length > 0">
+    <div *ngFor="let item of cartItems" class="cart-item">
+      <p><strong>{{ item.MenuItemName }}</strong></p>
+      <p>Quantity: {{ item.Quantity }}</p>
+      <p>Price: {{ item.MenuItemPrice | currency:'INR' }}</p>
+      <p>Total: {{ item.Quantity * item.MenuItemPrice | currency:'INR' }}</p>
+
+      <div class="quantity-actions">
+        <button (click)="decreaseQuantity(item)">−</button>
+        <span>{{ item.Quantity }}</span>
+        <button (click)="increaseQuantity(item)">+</button>
+      </div>
+
+      <button class="remove-btn" (click)="removeItem(item)">Remove</button>
+    </div>
+  </div>
+
+  <!-- Checkout section -->
+  <div *ngIf="cartItems.length > 0" class="checkout-section">
+    <!-- LEFT: Total Summary -->
+    <div class="summary-left">
+      <p>Subtotal: ₹{{ subtotal }}</p>
+      <p>GST (5%): ₹{{ gst }}</p>
+      <p>Service Tax (2%): ₹{{ tax }}</p>
+      <p *ngIf="discountAmount > 0">Discount: -₹{{ discountAmount }}</p>
+      <hr />
+      <p class="final-amount"><strong>Grand Total:</strong> ₹{{ grandTotal }}</p>
+    </div>
+
+    <!-- RIGHT: Coupon Input and Button -->
+    <div class="coupon-container">
+      <mat-form-field appearance="fill" style="width: 100%;">
+        <mat-label>Enter Coupon Code</mat-label>
+        <input matInput [(ngModel)]="couponCode" placeholder="e.g., WELCOME10" />
+      </mat-form-field>
+
+      <button mat-raised-button class="apply-discount-btn" (click)="applyCoupon()">
+        Apply Discount
+      </button>
+    </div>
+
+    <!-- Payment Button -->
+    <div class="checkout-button">
+      <button mat-raised-button class="proceed-btn" (click)="checkout(grandTotal, couponCode)">
+        Proceed to Payment
+      </button>
+    </div>
+  </div>
+</div>

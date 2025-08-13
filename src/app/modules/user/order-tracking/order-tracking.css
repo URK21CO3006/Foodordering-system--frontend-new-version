@@ -1,0 +1,168 @@
+/* Red Theme Status Tracker */
+.status-tracker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+   margin: 80px 50px 50px 50px;
+  background-color: #e63946;
+  padding: 16px;
+  border-radius: 10px;
+  position: relative;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  overflow-x: auto;
+}
+
+.step {
+  text-align: center;
+  flex: 1;
+  z-index: 2;
+  position: relative;
+  padding: 0 5px;
+  transition: transform 0.3s ease;
+}
+
+.step.active {
+  transform: scale(1.1);
+}
+
+.tick {
+  background: white;
+  color: red;
+  font-size: 12px;
+  border-radius: 50%;
+  padding: 2px 6px;
+  margin-right: 6px;
+}
+
+.checkpoint-line {
+  height: 4px;
+  background-color: white;
+  flex: 0.5;
+  z-index: 1;
+  margin: 0 5px;
+  border-radius: 10px;
+}
+
+/* Status Label */
+.status-label {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #e63946;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Map */
+
+
+/* Red Slide-in Toast Popup */
+.status-popup {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  bottom: 20px;
+  background-color: #e63946;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  z-index: 9999;
+}
+
+.status-popup.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.status-icon {
+  width: 40px;
+  height: 40px;
+  margin-right: 12px;
+}
+
+.status-text {
+  font-size: 16px;
+  font-weight: 600;
+}
+.status-float-wrapper {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  animation: slideInOut 2s ease-in-out;
+  z-index: 9999;
+  pointer-events: none; /* Optional: let map clicks pass through */
+}
+
+.status-float-icon {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  margin-right: 16px;
+  animation: bounce 2s infinite;
+}
+.status-toast-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+  background-color: #e63946;
+  padding: 14px 22px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  animation: slideInText 0.5s ease forwards;
+}
+
+/* Text slide-in */
+@keyframes slideInText {
+  from {
+    opacity: 0;
+    transform: translateX(50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Icon bounce animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Slide In + Out (not hiding it though, just for effect) */
+@keyframes slideInOut {
+  0% {
+    opacity: 0;
+    transform: translateX(-30%);
+  }
+  10%, 90% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-30%);
+  }
+}
+.status-float-show {
+  animation: none !important;
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
+}

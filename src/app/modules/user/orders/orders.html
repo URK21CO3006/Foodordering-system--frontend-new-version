@@ -1,0 +1,26 @@
+<h2>My Orders</h2>
+
+<ul *ngIf="orders.length > 0; else noOrders">
+  <li *ngFor="let order of orders" class="order-box">
+    <div><strong>Order ID:</strong> {{ order.OrderId }}</div>
+    <div><strong>Date:</strong> {{ order.OrderDate | date: 'short' }}</div>
+    <div><strong>Amount:</strong> ₹{{ order.TotalAmount }}</div>
+    <div class="status-container">
+      <strong>Status:</strong>
+      <span [ngClass]="{
+        'placed': order.Status === 'Order Placed',
+        'cooking': order.Status === 'Preparing in Kitchen',
+        'delivering': order.Status === 'Out for Delivery',
+        'delivered': order.Status === 'Delivered'
+      }">
+        {{ order.Status }}
+      </span>
+    </div>
+    <button (click)="trackOrder(order.OrderId)">Track Order</button>
+  </li>
+</ul>
+
+<ng-template #noOrders>
+  <p>No orders found.</p>
+</ng-template>
+

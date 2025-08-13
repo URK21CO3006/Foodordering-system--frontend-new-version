@@ -1,0 +1,100 @@
+/* Main container: full screen, split in half */
+.container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Left panel: red gradient background */
+.left-panel {
+  flex: 1;
+  background: #f85757;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Welcome image */
+.side-image {
+  max-width: 90%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Right panel: white background with centered form */
+.right-panel {
+  flex: 1;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Form box styling */
+.form-box {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 340px;
+}
+
+/* Heading styles */
+.form-box h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #f85757;
+  font-weight: bold;
+}
+
+.welcome-text {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.welcome-text h1 {
+  color: #f85757;
+  margin-bottom: 5px;
+}
+
+/* Input styling */
+.form-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* Button styling */
+.form-box button {
+  width: 100%;
+  padding: 12px;
+  background-color: #f85757;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.form-box button:hover {
+  background-color: #e94d4d;
+}
+
+/* Login link */
+.switch-link {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.switch-link a {
+  color: #f85757;
+  font-weight: bold;
+  text-decoration: none;
+}
